@@ -1,2 +1,2 @@
-[Installation]
-[Configuration]
+[[Installation]]
+[[Configuration]]
