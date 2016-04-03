@@ -45,6 +45,22 @@ for all the details.
 
     rake db:setup
 
+#### Seeding the database
+
+Run the following command to create an admin user for your installation:
+
+    rake db:seed
+
+If this is omitted, users can as well sign up the usual way, and be made administrators by modifying the SQL tables
+through the Rails console. The model to tamper with is called `User`, and the key is `is_admin`.
+
+#### Creating fake data
+
+Especially for development environments, it is often a good idea to have some fake data in the database to play around
+with. To do that, run
+
+    rake FosterFork:add_fake_data
+
 #### Precompile assets (only needed for production environments)
 
     rake assets:precompile

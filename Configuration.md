@@ -4,7 +4,7 @@
 
 ### Name
 
-Set `platform.name` to the name of your web site.
+Set `platform_name` to the name of your web site.
 
 ## Secret key
 
