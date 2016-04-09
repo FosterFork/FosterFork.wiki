@@ -61,6 +61,8 @@ with. To do that, run
 
     rake FosterFork:add_fake_data
 
+Note that you need to have the application configured prior to seeding it with fake data!
+
 #### Precompile assets (only needed for production environments)
 
     rake assets:precompile

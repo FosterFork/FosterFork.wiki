@@ -1,10 +1,15 @@
 # General
 
+FosterFork is configured for each environment through a configuration file in `config/settings/{environment}.yml`.
+Note that you should *never* commit secret keys to any fork of this repository; always keep those local to your
+installation.
+
 ## Platform settings
 
 ### Name
 
-Set `platform_name` to the name of your web site.
+Set `platform_name` to the name of your web site. This is used in the upper left corner of the navigation bar and
+in the emails sent to project participants.
 
 ## Secret key
 
@@ -13,6 +18,8 @@ of the website. Run `ruby -e "require 'securerandom'; puts SecureRandom.hex(64)"
 copy that to the `secret_key` setting in the settings file. The application will refuse to start if this setting is left empty.
 
 ## User interface (UI)
+
+### Themes
 
 The views of FosterFork are built with [Bootstrap](https://getbootstrap.com), and is hence easily theme-able. You can browse around
 on one of the following sites to find freely available Bootstrap themes, or create your own one of course.
@@ -24,6 +31,71 @@ on one of the following sites to find freely available Bootstrap themes, or crea
 
 Put your theme into `app/assets/stylesheets/themes/` as one CSS file, and then set the `ui.theme` key to the name of the file,
 without the `.css` file extension.
+
+## Social media
+
+### On the project page
+
+On the project page, users have the ability to click on a social media logo and share the project's URL and description to
+their friends/followers/circles. FosterFork opts for the most privacy-sensitive option and only links to a URL of the
+services, without embedding any third-party Javascript code.
+
+In order to configure which services you want to offer, you need to add configuration options under `sharing` in your settings file.
+Some of the services can be configured more precisely, but you will need an empty configuration dictionary at the very least.
+
+#### Facebook
+
+To enable sharing on Facebook, add the `sharing.facebook` dictionary. The URL is set to the project's URL by default.
+If you want to override this setting, use the `u` parameter.
+
+#### Twitter
+
+To enable sharing on Twitter, add the `sharing.twitter` dictionary. The URL is set to the project's URL by default.
+
+See <https://dev.twitter.com/web/tweet-button/web-intent> for more settings you may add to the dictionary to further refine the behavior.
+
+#### Google+
+
+To enable sharing on Google+, add the `sharing.google_plus` dictionary. The URL is set to the project's URL by default.
+
+See <https://developers.google.com/+/web/share/#share-link> for more settings you may add to the dictionary to further refine the behavior.
+
+#### LinkedIn
+
+To enable sharing on LinkedIn, add the `sharing.linkedin` dictionary. The URL is set to the project's URL by default.
+
+See <https://developer.linkedin.com/docs/share-on-linkedin> for more settings you may add to the dictionary to further refine the behavior.
+
+#### Xing
+
+To enable sharing on Xing, add the `sharing.xing` dictionary. The URL is set to the project's URL by default.
+If you want to override this setting, use the `url` parameter.
+
+#### Email
+
+To enable sharing via Email, add the `sharing.email` dictionary. You may override the `body` and `subject` values in this
+dictionary in order to override the defaults. Note that the default value are going though I18n, which you lose when overriding them.
+
+
+### In the footer
+
+In the footer of the application, you can add link to social media platforms of your project by configuring the `social_media`
+setting in your settings file. This takes an array of hashes, each containing the text, the URL and the
+[FontAwesome icon](http://fontawesome.io/icons/) to use. Below is an example that should provide enough explanation.
+
+    social_media:
+        [
+          {
+            text: "@schnullibulli",
+            fa_icon: "fa-twitter",
+            url: "https://twitter.com/schnullibulli__"
+          },
+          {
+            text: "SchnulliBulli",
+            fa_icon: "fa-facebook",
+            url: "https://facebook.com/SchnulliBulli__"
+          }
+        ]
 
 ## Locales and countries
 
@@ -94,8 +166,6 @@ as `recaptcha.site_key` and `recaptcha.secret_key`.
 
 For more information, refer to the [recaptcha gem documentation](https://github.com/ambethia/recaptcha).
 
-## Social media
-
 ## OAuth
 
 In addition to creating users directly on your site, FosterFork supports authentication through a variety of OAuth2 providers.
@@ -112,8 +182,8 @@ Note that it is advisable to only enable the gems in `Gemfile` that your applica
 
 ### Facebook
 
-Visit <https://developers.facebook.com/apps/> and add a new Facebook App. Configure your app, and then copy the "App ID" and
-"App secret" values to the settings file as `auth.facebook.app_id` and `config.facebook.app_secret`. You may need to set the
+Visit <https://developers.facebook.com/apps/> and add a new Facebook "Website" App. Configure your App, then copy the "App ID" and
+"App secret" strings to the settings file as `auth.facebook.app_id` and `config.facebook.app_secret`. You may need to set the
 "Site URL" setting to the URL of your server.
 
 For more information, refer to the [omniauth-facebook gem documentation](https://github.com/mkdynamic/omniauth-facebook).
