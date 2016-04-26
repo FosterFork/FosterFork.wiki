@@ -149,13 +149,6 @@ All settings located under the `geocoder` key in your settings file will be pass
 (https://github.com/alexreisner/geocoder#geocoding-service-lookup-configuration) function of the
 [Geocoder gem](https://github.com/alexreisner/geocoder).
 
-## User proximity
-
-When projects get approved, user who provided a ZIP code and a country and checked the 'newsletter' flag set during signu
-can be be informed about the new project. This feature is enabled by configuring the `user_proximity` value in the settings file.
-The number provided there is the maximum distance from the user's location to the project's location, in miles. If unspecified, no
-such mails will be sent.
-
 ## Captcha
 
 FosterFork optionally supports DOS mitigation on the following pages, if configured.
