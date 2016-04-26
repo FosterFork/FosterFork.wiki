@@ -135,7 +135,6 @@ into your settings file as `mapview.mapbox.project_id` and `mapview.mapbox.key`.
 Depending on how many request you expect on your website, you might need to opt for a payed plan on Mapbox. See their
 [pricing page](https://www.mapbox.com/pricing/#) for details.
 
-
 ## Geocoder
 
 FosterFork uses geocoding every time a project is created or updated. The address, zip code and country information is taken
@@ -238,3 +237,18 @@ tracking on each page.
 A free alternative to Google Analytics is [Piwik](https://piwik.org/), and allows user to host their very own tracking
 infrastructure. To enable this tracking method, enter the Piwik URL and Site ID paramters to your settings file as
 `tracking.piwik.url` and `tracking.piwik.site_id`.
+
+### Exception Notifications
+
+FosterFork optionally uses the [exception notification gem](https://github.com/smartinez87/exception_notification) to
+inform administrators and developers about exceptions that occured on production systems. To configure this feature,
+add relevant options under `exception_notification`. For example:
+
+    exception_notification:
+      email:
+        email_prefix: "FosterFork exception: "
+        sender_address: "bug@example.com"
+        exception_recipients: "admins@example.com"
+
+Not that this only works in the production environment.
+
