@@ -11,7 +11,7 @@ installation.
 Set `platform_name` to the name of your web site. This is used in the upper left corner of the navigation bar and
 in the emails sent to project participants.
 
-## Secret key
+### Secret key
 
 It's obligatory to generate a secret key for the application. This key is needed to encrypt the cookies transmitted to each visitor
 of the website. Run `ruby -e "require 'securerandom'; puts SecureRandom.hex(64)"` on the command line to generate a random key and
